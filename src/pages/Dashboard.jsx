@@ -2,8 +2,8 @@ import React, { Suspense, useState } from 'react';
 import { Navbar, LeftSidebar, ThreatBadge, IntelBullet } from '../components';
 import Footer from '../components/Footer';
 import Globe3D from '../components/Globe3D';
-import { mockEvents, mockTickerData } from '../data/mockData';
-import { TrendingUp, TrendingDown, Globe, Link as LinkIcon, Activity } from 'lucide-react';
+import { mockEvents, mockBilateralRelations, activeTheatres } from '../data/mockData';
+import { TrendingUp, TrendingDown, Globe, Link as LinkIcon, Activity, BarChart3, Radar, ShieldAlert } from 'lucide-react';
 
 const KpiCard = ({ label, value, sub, trend, color = '#00f0ff' }) => (
   <div className="bg-surface border border-subtle p-5 flex flex-col justify-between relative overflow-hidden group hover:border-[#1a1a2e] transition-colors" style={{boxShadow: `inset 0 0 40px rgba(0,0,0,0.5)`}}>
@@ -40,8 +40,61 @@ const IntelStreamItem = ({ event }) => {
 
 const VIEWS = ['Globe View', 'Knowledge Graph', 'Intelligence Graph'];
 
+const COUNTRY_COMPARISON = [
+  { country: 'India', flag: '🇮🇳', defense: 82, economy: 74, cyber: 69, geopolitical: 76 },
+  { country: 'China', flag: '🇨🇳', defense: 89, economy: 81, cyber: 85, geopolitical: 68 },
+  { country: 'USA', flag: '🇺🇸', defense: 93, economy: 88, cyber: 87, geopolitical: 79 },
+  { country: 'Pakistan', flag: '🇵🇰', defense: 71, economy: 52, cyber: 58, geopolitical: 49 },
+];
+
+const WAR_SIGNAL_WEIGHTS = {
+  conflict: 22,
+  cyber: 16,
+  diplomacy: -10,
+  policy: 8,
+  economy: 6,
+  disaster: 3,
+};
+
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
 export default function Dashboard() {
   const [activeView, setActiveView] = useState(0);
+
+  const conflictEvents = mockEvents.filter((event) => event.category === 'conflict').length;
+  const cyberEvents = mockEvents.filter((event) => event.category === 'cyber').length;
+  const diplomacyEvents = mockEvents.filter((event) => event.category === 'diplomacy').length;
+
+  const relationSignal = mockBilateralRelations.reduce((score, relation) => {
+    if (relation.status === 'PARTNER') return score + 3;
+    if (relation.status === 'TENSE') return score - 2;
+    if (relation.status === 'HOSTILE') return score - 4;
+    return score + 1;
+  }, 50);
+
+  const conflictScore = clamp(
+    mockEvents.reduce((sum, event) => sum + (WAR_SIGNAL_WEIGHTS[event.category] || 0), 30),
+    0,
+    100,
+  );
+
+  const intelligenceConfidence = clamp(
+    Math.round((relationSignal + (diplomacyEvents * 3) - (conflictEvents * 4) + (cyberEvents * 2)) / 1.1),
+    20,
+    98,
+  );
+
+  const warPredictions = activeTheatres.map((theatre) => {
+    const probability = clamp(Math.round(theatre.intensity * 0.82 + conflictScore * 0.18), 5, 97);
+    return {
+      ...theatre,
+      probability,
+      timeframe: probability > 80 ? '0-30 days' : probability > 65 ? '1-3 months' : '3-6 months',
+      severityLabel: probability > 80 ? 'Critical' : probability > 65 ? 'Elevated' : 'Watch',
+    };
+  }).sort((a, b) => b.probability - a.probability);
 
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-canvas">
@@ -163,6 +216,82 @@ export default function Dashboard() {
           </div>
 
           {/* Bottom Hot Takes */}
+          <div className="px-8 pb-6">
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+              <div className="border border-subtle bg-surface p-5">
+                <div className="flex items-center gap-2 mb-4">
+                  <BarChart3 size={14} className="text-accent" />
+                  <h3 className="text-[12px] font-display font-bold tracking-widest uppercase text-white">Country Comparison</h3>
+                </div>
+                <div className="space-y-3">
+                  {COUNTRY_COMPARISON.map((entry) => {
+                    const composite = Math.round((entry.defense + entry.economy + entry.cyber + entry.geopolitical) / 4);
+                    return (
+                      <div key={entry.country} className="border border-subtle px-3 py-2">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-sm font-heading text-white">{entry.flag} {entry.country}</span>
+                          <span className="text-[11px] font-mono text-accent">Composite {composite}</span>
+                        </div>
+                        <div className="grid grid-cols-4 gap-2 text-[10px] font-mono">
+                          <span className="text-secondary">DEF {entry.defense}</span>
+                          <span className="text-secondary">ECO {entry.economy}</span>
+                          <span className="text-secondary">CYB {entry.cyber}</span>
+                          <span className="text-secondary">GEO {entry.geopolitical}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="border border-subtle bg-surface p-5">
+                <div className="flex items-center gap-2 mb-4">
+                  <Radar size={14} className="text-warning" />
+                  <h3 className="text-[12px] font-display font-bold tracking-widest uppercase text-white">Intelligence Engine</h3>
+                </div>
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <div className="border border-subtle p-3">
+                    <div className="text-[10px] text-muted uppercase tracking-widest">Engine Confidence</div>
+                    <div className="text-2xl font-display text-accent">{intelligenceConfidence}%</div>
+                  </div>
+                  <div className="border border-subtle p-3">
+                    <div className="text-[10px] text-muted uppercase tracking-widest">Conflict Score</div>
+                    <div className="text-2xl font-display text-danger">{conflictScore}</div>
+                  </div>
+                </div>
+                <div className="space-y-2 text-[11px] font-mono">
+                  <div className="flex items-center justify-between text-secondary"><span>Conflict Events</span><span className="text-danger">{conflictEvents}</span></div>
+                  <div className="flex items-center justify-between text-secondary"><span>Cyber Escalations</span><span className="text-warning">{cyberEvents}</span></div>
+                  <div className="flex items-center justify-between text-secondary"><span>Diplomatic Dampeners</span><span className="text-success">{diplomacyEvents}</span></div>
+                  <div className="flex items-center justify-between text-secondary"><span>Relation Signal</span><span className="text-accent">{relationSignal}</span></div>
+                </div>
+              </div>
+
+              <div className="border border-subtle bg-surface p-5">
+                <div className="flex items-center gap-2 mb-4">
+                  <ShieldAlert size={14} className="text-danger" />
+                  <h3 className="text-[12px] font-display font-bold tracking-widest uppercase text-white">War Prediction</h3>
+                </div>
+                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  {warPredictions.map((theatre) => (
+                    <div key={theatre.region} className="border border-subtle px-3 py-2">
+                      <div className="flex items-center justify-between text-[12px] mb-1">
+                        <span className="text-white font-heading">{theatre.flag} {theatre.region}</span>
+                        <span className="font-mono text-danger">{theatre.probability}%</span>
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] font-mono">
+                        <span className="text-muted">{theatre.timeframe}</span>
+                        <span className={`${theatre.severityLabel === 'Critical' ? 'text-danger' : theatre.severityLabel === 'Elevated' ? 'text-warning' : 'text-accent'}`}>
+                          {theatre.severityLabel}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="px-8 pb-4">
             <div className="border border-subtle bg-surface p-5">
               <div className="flex items-center gap-2 mb-4">
