@@ -1,6 +1,6 @@
 import React from 'react';
 import { Navbar } from '../components';
-import { Shield, BookOpen, Globe, Zap, Database, CloudLightning, ArrowRight, Github, Code2, DatabaseZap } from 'lucide-react';
+import { Shield, BookOpen, Globe, Zap, Database, CloudLightning, ArrowRight, Code2, DatabaseZap } from 'lucide-react';
 
 export default function About() {
   const sources = [
@@ -111,7 +111,7 @@ export default function About() {
       {/* Footer */}
       <footer className="bg-surface border-t border-subtle py-6 px-6 text-center md:flex justify-between items-center text-sm">
          <div className="text-secondary flex items-center justify-center md:justify-start gap-2 mb-4 md:mb-0">
-           <Github size={16} /> Open Source Project
+           <Globe size={16} /> Open Source Project
          </div>
          <div className="text-muted text-xs mx-auto md:mx-0">
            Student project — not affiliated with any government or intelligence agency.

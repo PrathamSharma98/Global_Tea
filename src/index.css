@@ -3,26 +3,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #0a0f1e;
-  --color-surface: #0d1526;
-  --color-sidebar: #111827;
+  --color-canvas: #09090b; /* Very dark black/grey */
+  --color-surface: #18181b; /* Slightly lighter surface */
+  --color-sidebar: #131316;
   
-  --color-brand: #f59e0b; /* Chai-Amber / Saffron */
-  --color-brand-hover: #d97706;
-  --color-accent: #06b6d4; /* Electric Teal */
+  --color-brand: #ffffff; /* White accent for Brand */
+  --color-brand-hover: #e4e4e7;
+  --color-accent: #a1a1aa; /* Light Grey */
   
-  --color-danger: #ef4444; /* Alert Red */
-  --color-success: #22c55e; /* Calm Green */
-  --color-warning: #f59e0b;
-  --color-info: #06b6d4;
-  --color-purple: #a855f7; /* Cyber */
+  --color-danger: #3f3f46; /* Mid Grey */
+  --color-success: #525252; /* Mid Grey */
+  --color-warning: #71717a; /* Light Mid Grey */
+  --color-info: #a1a1aa; /* Light Grey */
+  --color-purple: #d4d4d8; /* Very Light Grey */
   
-  --color-primary: #f1f5f9;
-  --color-secondary: #94a3b8;
-  --color-muted: #475569;
+  --color-primary: #ffffff; /* Pure white text */
+  --color-secondary: #a1a1aa; /* Grey text */
+  --color-muted: #525252; /* Darker grey text */
   
-  --color-subtle: rgba(255, 255, 255, 0.07);
-  --color-strong: rgba(255, 255, 255, 0.15);
+  --color-subtle: rgba(255, 255, 255, 0.1);
+  --color-strong: rgba(255, 255, 255, 0.2);
   
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -31,22 +31,22 @@
 
 :root {
   /* Legacy mapping for custom CSS components */
-  --color-canvas: #0a0f1e;
-  --color-surface: #0d1526;
-  --color-sidebar: #111827;
-  --color-brand: #f59e0b;
-  --color-brand-hover: #d97706;
-  --color-accent: #06b6d4;
-  --color-danger: #ef4444;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
-  --color-info: #06b6d4;
-  --color-purple: #a855f7;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.15);
+  --color-canvas: #09090b;
+  --color-surface: #18181b;
+  --color-sidebar: #131316;
+  --color-brand: #ffffff;
+  --color-brand-hover: #e4e4e7;
+  --color-accent: #a1a1aa;
+  --color-danger: #3f3f46;
+  --color-success: #525252;
+  --color-warning: #71717a;
+  --color-info: #a1a1aa;
+  --color-purple: #d4d4d8;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
