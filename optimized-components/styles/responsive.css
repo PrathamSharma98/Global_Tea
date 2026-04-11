@@ -1,0 +1,90 @@
+/* =========================================================
+   responsive.css — Global_Tea responsive breakpoints & utilities
+   ========================================================= */
+
+/* ----- Breakpoints reference -----
+   sm:  640px
+   md:  768px
+   lg:  1024px
+   xl:  1280px
+   2xl: 1536px
+*/
+
+/* Mobile: stack sidebar below content */
+@media (max-width: 767px) {
+  .sidebar-hidden-mobile {
+    display: none !important;
+  }
+
+  .main-content-full {
+    width: 100% !important;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .intel-stream-panel {
+    display: none;
+  }
+
+  .footer-ai-bar {
+    padding: 8px 12px;
+  }
+
+  .footer-ai-bar input {
+    font-size: 12px;
+  }
+}
+
+/* Tablet: compact sidebar */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .left-sidebar {
+    width: 64px;
+  }
+
+  .left-sidebar .nav-label {
+    display: none;
+  }
+
+  .left-sidebar .nav-icon {
+    margin: 0 auto;
+  }
+}
+
+/* Desktop: full layout */
+@media (min-width: 1024px) {
+  .left-sidebar {
+    width: 280px;
+  }
+
+  .intel-stream-panel {
+    display: flex;
+  }
+}
+
+/* High-density screens: tighten spacing */
+@media (min-resolution: 192dpi) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Reduced motion: disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-marquee {
+    animation: none;
+    overflow-x: auto;
+  }
+
+  .map-pulse {
+    animation: none;
+    opacity: 1;
+  }
+}

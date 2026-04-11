@@ -24,10 +24,10 @@ export const Navbar = () => {
       <div className="flex items-center gap-4">
         <NavLink to="/" className="flex items-center gap-3 group">
           <div className="w-10 h-8 bg-brand rounded flex items-center justify-center font-display font-bold text-canvas text-base tracking-tighter" style={{boxShadow: '0 0 15px rgba(255, 107, 0, 0.4)'}}>
-            BIE
+            GT
           </div>
           <div className="text-[17px] font-display font-bold tracking-widest text-white uppercase drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">
-            Bharat Intelligence Engine
+            Global_Tea
           </div>
         </NavLink>
       </div>
