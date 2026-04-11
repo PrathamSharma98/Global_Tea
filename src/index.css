@@ -1,55 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #09090b; /* Very dark black/grey */
-  --color-surface: #18181b; /* Slightly lighter surface */
-  --color-sidebar: #131316;
+  --color-canvas: #020205; /* Deep space black */
+  --color-surface: #0a0a0f; /* Slightly lighter deep tech background */
+  --color-sidebar: #060609;
   
-  --color-brand: #ffffff; /* White accent for Brand */
-  --color-brand-hover: #e4e4e7;
-  --color-accent: #a1a1aa; /* Light Grey */
+  --color-brand: #ff6b00; /* Cyber Orange */
+  --color-brand-hover: #ff8c33;
+  --color-accent: #00f0ff; /* Electric Cyan */
   
-  --color-danger: #3f3f46; /* Mid Grey */
-  --color-success: #525252; /* Mid Grey */
-  --color-warning: #71717a; /* Light Mid Grey */
-  --color-info: #a1a1aa; /* Light Grey */
-  --color-purple: #d4d4d8; /* Very Light Grey */
+  --color-danger: #ff0040; 
+  --color-success: #00ff41; /* CRT Green */
+  --color-warning: #ffb800;
+  --color-info: #00f0ff;
+  --color-purple: #b026ff; 
   
   --color-primary: #ffffff; /* Pure white text */
-  --color-secondary: #a1a1aa; /* Grey text */
-  --color-muted: #525252; /* Darker grey text */
+  --color-secondary: #8ca5b5; /* Cyber grey text */
+  --color-muted: #415560; /* Darker tech grey text */
   
-  --color-subtle: rgba(255, 255, 255, 0.1);
-  --color-strong: rgba(255, 255, 255, 0.2);
+  --color-subtle: rgba(0, 240, 255, 0.1); /* Subtle cyan border */
+  --color-strong: #00f0ff; /* Solid cyan */
   
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Rajdhani', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
 }
 
 :root {
   /* Legacy mapping for custom CSS components */
-  --color-canvas: #09090b;
-  --color-surface: #18181b;
-  --color-sidebar: #131316;
-  --color-brand: #ffffff;
-  --color-brand-hover: #e4e4e7;
-  --color-accent: #a1a1aa;
-  --color-danger: #3f3f46;
-  --color-success: #525252;
-  --color-warning: #71717a;
-  --color-info: #a1a1aa;
-  --color-purple: #d4d4d8;
+  --color-canvas: #020205;
+  --color-surface: #0a0a0f;
+  --color-sidebar: #060609;
+  --color-brand: #ff6b00;
+  --color-brand-hover: #ff8c33;
+  --color-accent: #00f0ff;
+  --color-danger: #ff0040;
+  --color-success: #00ff41;
+  --color-warning: #ffb800;
+  --color-info: #00f0ff;
+  --color-purple: #b026ff;
   --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --text-secondary: #8ca5b5;
+  --text-muted: #415560;
+  --border-subtle: rgba(0, 240, 255, 0.1);
+  --border-strong: #00f0ff;
+  --font-heading: 'Rajdhani', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
 }
 
 * {
@@ -65,6 +67,10 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -142,4 +148,33 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Cyber scan line flicker */
+@keyframes scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+
+/* Font display shorthand */
+.font-display { font-family: var(--font-display, 'Orbitron', sans-serif); }
+
+/* Spinner for globe loading */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

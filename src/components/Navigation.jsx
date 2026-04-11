@@ -1,145 +1,138 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Search, Moon, Coffee, Globe, Info, Activity, Clock, SlidersHorizontal, Map as MapIcon, Database } from 'lucide-react';
+import { Search, Globe, Activity, Clock, SlidersHorizontal, Map as MapIcon, Database, Link as LinkIcon, Download, Mic, Command } from 'lucide-react';
 import { ThreatBadge } from './Badges';
-import { activeTheatres } from '../data/mockData';
+import { activeTheatres, mockTickerData } from '../data/mockData';
 
 export const Navbar = () => {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTime = (date) => date.toTimeString().split(' ')[0];
+  const formatDate = (date) => {
+    const options = { day: 'numeric', month: 'short' };
+    return date.toLocaleDateString('en-GB', options).toUpperCase() + ' · IST';
+  };
+
   return (
-    <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-3 bg-surface border-b border-subtle">
-      {/* Logo Area */}
-      <div className="flex items-center gap-6">
-        <NavLink to="/" className="flex items-center gap-2 group">
-          <div className="relative">
-            <Coffee size={24} className="text-brand group-hover:scale-110 transition-transform" />
-            {/* Simple steam suggestion */}
-            <div className="absolute -top-3 left-2 text-brand opacity-60 text-xs">~</div>
-            <div className="absolute -top-2 left-4 text-brand opacity-40 text-xs">~</div>
+    <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-2 bg-gradient-to-b from-canvas to-transparent border-b border-subtle backdrop-blur-md">
+      {/* Left - Logo */}
+      <div className="flex items-center gap-4">
+        <NavLink to="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-8 bg-brand rounded flex items-center justify-center font-display font-bold text-canvas text-base tracking-tighter" style={{boxShadow: '0 0 15px rgba(255, 107, 0, 0.4)'}}>
+            BIE
           </div>
-          <div className="text-xl font-heading font-bold tracking-tight text-white">
-            Global<span className="text-brand border-b-2 border-brand pb-0.5">_</span>Tea
+          <div className="text-[17px] font-display font-bold tracking-widest text-white uppercase drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">
+            Bharat Intelligence Engine
           </div>
         </NavLink>
+      </div>
+
+      {/* Center - Status Array */}
+      <div className="hidden lg:flex items-center gap-8 px-8 border-l border-r border-subtle h-12">
+        <div className="flex flex-col items-center justify-center">
+          <span className="font-display font-bold text-accent text-xl leading-none drop-shadow-[0_0_5px_rgba(0,240,255,0.5)] tracking-widest">
+            {formatTime(time)}
+          </span>
+          <span className="font-mono text-[9px] text-muted tracking-widest uppercase mt-1">
+            {formatDate(time)}
+          </span>
+        </div>
         
-        {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-1 ml-4 border-l border-subtle pl-6">
-          <NavButton to="/" icon={Activity} label="Dashboard" />
-          <NavButton to="/map" icon={MapIcon} label="World Map" />
-          <NavButton to="/impact" icon={Globe} label="India Impact" />
-          <NavButton to="/feed" icon={Clock} label="Events Feed" />
-          <NavButton to="/about" icon={Info} label="About" />
+        <div className="h-6 w-px bg-subtle" />
+        
+        <div className="flex items-center gap-2 border border-[#3f3f46]/50 bg-black/40 px-4 py-1.5 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-warning map-pulse" />
+          <span className="text-[10px] font-mono text-muted tracking-widest uppercase">THREAT</span>
+          <span className="text-[11px] font-display font-bold text-warning tracking-widest pl-2">MODERATE</span>
+        </div>
+
+        <div className="h-6 w-px bg-subtle" />
+
+        <div className="flex flex-col justify-center">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-success opacity-80" />
+            <span className="text-[10px] font-mono text-success font-bold tracking-widest drop-shadow-[0_0_3px_rgba(0,255,65,0.5)]">ALL FEEDS LIVE</span>
+          </div>
+          <span className="text-[9px] font-mono text-muted tracking-widest mt-0.5">6 SOURCES ACTIVE</span>
         </div>
       </div>
 
-      {/* Center Live Indicator (optional on wider screens) */}
-      <div className="hidden lg:flex items-center gap-2 px-4 py-1.5 bg-canvas rounded-full border border-subtle absolute left-1/2 -translate-x-1/2">
-        <div className="w-2 h-2 rounded-full bg-danger map-pulse"></div>
-        <span className="text-[10px] font-mono text-danger font-bold tracking-widest">LIVE</span>
-        <span className="text-[10px] text-accent font-mono ml-2 border-l border-subtle pl-2">Last updated: 2 mins ago</span>
-      </div>
-
-      {/* Right Controls */}
-      <div className="flex items-center gap-4">
+      {/* Right - Controls */}
+      <div className="flex flex-1 lg:flex-none justify-end items-center gap-4">
         <div className="relative hidden md:block">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input 
             type="text" 
-            placeholder="Search any country, event, or conflict..."
-            className="bg-canvas border border-subtle rounded-full text-sm pl-9 pr-4 py-1.5 w-64 text-primary focus:outline-none focus:border-brand transition-colors"
+            placeholder="Search..."
+            className="bg-black/50 border border-subtle rounded text-[13px] font-mono pl-9 pr-10 py-1.5 w-64 text-primary focus:outline-none focus:border-accent transition-colors"
           />
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center text-muted gap-0.5 border border-subtle/50 px-1 rounded bg-surface/50">
+             <Command size={10} />
+             <span className="text-[9px] font-mono">K</span>
+          </div>
         </div>
         
-        <ThreatBadge level="ELEVATED" className="hidden sm:inline-flex" />
-        
-        <button className="p-2 text-secondary hover:text-white transition-colors">
-          <Moon size={18} />
+        <button className="flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-bold text-brand border border-brand/40 bg-brand/10 hover:bg-brand/20 rounded transition-colors" style={{boxShadow: 'inset 0 0 10px rgba(255,107,0,0.1)'}}>
+           <Download size={14} /> Export 
         </button>
       </div>
     </nav>
   );
 };
 
-const NavButton = ({ to, icon: Icon, label }) => (
-  <NavLink 
-    to={to}
-    className={({ isActive }) => `
-      flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors
-      ${isActive ? 'bg-white/10 text-brand' : 'text-secondary hover:text-white hover:bg-white/5'}
-    `}
-  >
-    <Icon size={16} />
-    {label}
-  </NavLink>
-);
-
 export const LeftSidebar = () => {
+  const navItems = [
+    { to: "/", icon: Globe, label: "Dashboard" },
+    { to: "/impact", icon: LinkIcon, label: "Intelligence Graph" },
+    { to: "/knowledge", icon: Database, label: "Knowledge Graph" },
+    { to: "/feed", icon: Activity, label: "Geopolitics" },
+    { to: "/map", icon: MapIcon, label: "Orbital Map" }
+  ];
+
   return (
-    <aside className="w-64 flex-shrink-0 bg-sidebar border-r border-subtle h-[calc(100vh-60px)] overflow-y-auto p-4 flex flex-col hidden md:flex">
+    <aside className="w-[280px] flex-shrink-0 bg-sidebar border-r border-subtle h-[calc(100vh-56px)] flex flex-col justify-between hidden md:flex relative z-20">
       
-      <div className="mb-8">
-        <div className="flex items-center gap-2 text-primary font-heading font-bold mb-4">
-          <Coffee size={16} className="text-secondary" />
-          Today's Brew
+      <div className="flex flex-col py-6">
+        <div className="px-6 mb-8 flex justify-center">
+          <div className="w-12 h-12 w-full border border-subtle/30 bg-surface flex items-center justify-center relative hover:bg-subtle cursor-pointer transition-colors">
+            <span className="text-muted font-mono font-light text-2xl absolute">+</span>
+          </div>
         </div>
-        
-        <div className="text-xs uppercase tracking-wider text-muted font-bold mb-3">Active Theatres</div>
-        <div className="flex flex-col gap-3">
-          {activeTheatres.map((t, i) => (
-            <div key={i} className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-sm">
-                <div className="flex items-center gap-2">
-                  <span>{t.flag}</span>
-                  <span className="text-secondary">{t.region}</span>
-                </div>
-                <div className={`w-2 h-2 rounded-full ${t.threat === 'red' ? 'bg-danger' : t.threat === 'amber' ? 'bg-warning' : 'bg-success'}`} />
-              </div>
-              <div className="w-full bg-surface h-1 rounded-full overflow-hidden">
-                <div 
-                  className={`h-full ${t.threat === 'red' ? 'bg-danger' : t.threat === 'amber' ? 'bg-warning' : 'bg-success'}`} 
-                  style={{ width: `${t.intensity}%` }}
-                />
-              </div>
-            </div>
+
+        <nav className="flex flex-col w-full">
+          {navItems.map((item, idx) => (
+             <NavLink 
+               key={idx}
+               to={item.to}
+               className={({ isActive }) => `
+                 flex items-center gap-4 px-8 py-4 w-full text-[15px] font-heading font-medium tracking-wide transition-all border-l-2
+                 ${isActive 
+                    ? 'border-brand text-primary bg-gradient-to-r from-brand/10 to-transparent' 
+                    : 'border-transparent text-secondary hover:text-primary hover:bg-surface'}
+               `}
+             >
+               {({ isActive }) => (
+                 <>
+                   <item.icon size={18} className={isActive ? 'text-accent drop-shadow-[0_0_5px_rgba(0,240,255,0.6)]' : 'text-muted'} />
+                   {item.label}
+                 </>
+               )}
+             </NavLink>
           ))}
-        </div>
+        </nav>
       </div>
 
-      <div className="mb-8">
-        <div className="text-xs uppercase tracking-wider text-muted font-bold mb-3 border-b border-subtle pb-2">India Watch</div>
-        <ul className="flex flex-col gap-3 mt-3 text-sm text-secondary">
-          <li className="pl-3 border-l-2 border-brand relative">
-            <span className="absolute -left-[14px] top-0 text-[10px] bg-brand text-canvas font-bold px-0.5 rounded-sm">IN</span>
-            Border patrols intensified along northern sector after minor skirmish.
-          </li>
-          <li className="pl-3 border-l-2 border-brand">
-            New tech export restrictions from US to affect domestic manufacturing.
-          </li>
-          <li className="pl-3 border-l-2 border-brand">
-            Trade delegation arrives in UAE to finalize expanding CEPA agreement.
-          </li>
-        </ul>
+      <div className="px-4 py-4 border-t border-subtle bg-black flex justify-between items-center text-[10px] font-mono uppercase tracking-widest text-muted">
+         <div className="flex items-center gap-1">
+           <Activity size={10} className="text-brand" /> Lvl 1
+         </div>
+         <div>10 XP</div>
       </div>
-
-      <div className="mb-auto">
-        <div className="text-xs uppercase tracking-wider text-muted font-bold mb-3 flex items-center gap-1">
-          <SlidersHorizontal size={12} /> Filters
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {['All', 'Conflicts', 'Diplomacy', 'Economy', 'Cyber', 'Disasters', 'India-Only'].map(f => (
-            <button key={f} className={`px-2.5 py-1 rounded-full text-xs border border-subtle transition-colors
-              ${f === 'All' ? 'bg-white text-canvas font-medium' : 'text-secondary hover:text-white hover:bg-white/5'}
-            `}>
-              {f}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-8 pt-4 border-t border-subtle flex items-center gap-2 text-[10px] text-muted font-mono uppercase">
-        <Database size={10} />
-        Data: GDELT · NewsAPI · ACLED
-      </div>
-      
     </aside>
   );
 };
