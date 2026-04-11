@@ -1,4 +1,4 @@
-#hi
+
 # Global_Tea
 
 > **Real-time geopolitical intelligence. India-first perspective.**
