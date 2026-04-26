@@ -42,3 +42,4 @@ React · Vite · Tailwind CSS v4 · Three.js · react-globe.gl · Express · Hug
 ---
 
 *Student project — not affiliated with any government or intelligence agency.*
+Contribution by [Your Name]
